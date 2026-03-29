@@ -1,18 +1,27 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   BellRing,
   ChartColumn,
   CircleDollarSign,
+  CreditCard,
+  Facebook,
   FileText,
   Globe2,
+  IndianRupee,
+  Instagram,
   Languages,
   Layers3,
   LayoutDashboard,
   Megaphone,
   Mic,
+  MessageCircle,
   RadioTower,
+  QrCode,
+  Send,
   ShieldCheck,
   Users2,
+  Youtube,
 } from "lucide-react";
 import { IndiaCampaignSlider } from "@/components/home/india-campaign-slider";
 import { ActionFormDialog } from "@/components/forms/action-form-dialog";
@@ -33,6 +42,285 @@ type HomePageViewProps = {
   locale?: Locale;
 };
 
+const homepageImageAssets = {
+  rally: {
+    src: "/images/home/rally-crowd.jpg",
+    alt: "Indian voters attending an election rally in Mumbai",
+  },
+  vote: {
+    src: "/images/home/polling.jpg",
+    alt: "Indian polling scene",
+  },
+  donation: {
+    src: "/images/home/donation-box.webp",
+    alt: "Donation box",
+  },
+};
+
+function SocialMediaShowcase({
+  locale,
+  eyebrow,
+  title,
+  description,
+  platforms,
+  bullets,
+  highlights,
+}: {
+  locale: Locale;
+  eyebrow: string;
+  title: string;
+  description: string;
+  platforms: string[];
+  bullets: string[];
+  highlights: string[];
+}) {
+  const platformIcons = [
+    { label: platforms[0], icon: Facebook, tone: "bg-[#E7F0FF] text-[#1877F2]" },
+    { label: platforms[1], icon: Instagram, tone: "bg-[#FFF0F6] text-[#E1306C]" },
+    { label: platforms[2], icon: Youtube, tone: "bg-[#FFF1F0] text-[#FF0000]" },
+    { label: platforms[3], icon: MessageCircle, tone: "bg-[#ECFDF3] text-[#25D366]" },
+    { label: platforms[4], icon: Send, tone: "bg-[#EEF6FF] text-[#229ED9]" },
+  ];
+
+  return (
+    <Card className="overflow-hidden border-indigo-100/80 bg-[linear-gradient(135deg,#ffffff_0%,#f9fbff_44%,#fffaf5_100%)]">
+      <CardContent className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+        <div className="space-y-4">
+          <Badge className="w-fit border-indigo-200 bg-indigo-50 text-indigo-700">
+            {eyebrow}
+          </Badge>
+          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+            {title}
+          </h2>
+          <p className="max-w-2xl text-base leading-7 text-slate-600">{description}</p>
+
+          <div className="flex flex-wrap gap-3">
+            {highlights.map((item) => (
+              <div
+                key={item}
+                className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm"
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            {bullets.map((item) => (
+              <div
+                key={item}
+                className="rounded-[1.35rem] border border-indigo-100 bg-white/90 p-4 text-sm leading-6 text-slate-600 shadow-sm"
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-[1.9rem] border border-slate-200 bg-[linear-gradient(180deg,#111827_0%,#0f172a_100%)] p-5 text-white shadow-[0_28px_70px_rgba(15,23,42,0.2)]">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium text-slate-300">
+                {locale === "hi" ? "सोशल मीडिया डेस्क" : "Social media desk"}
+              </p>
+              <p className="mt-1 text-2xl font-semibold text-white">
+                {locale === "hi" ? "आज का कंटेंट फ़्लो" : "Today's content flow"}
+              </p>
+            </div>
+            <div className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-sm font-medium text-emerald-300">
+              {locale === "hi" ? "सक्रिय" : "Active"}
+            </div>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {platformIcons.map(({ label, icon: Icon, tone }) => (
+              <div
+                key={label}
+                className="rounded-[1.3rem] border border-white/10 bg-white/5 p-4"
+              >
+                <div className={`flex size-11 items-center justify-center rounded-2xl ${tone}`}>
+                  <Icon className="size-5" />
+                </div>
+                <p className="mt-3 text-sm font-medium text-white">{label}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-5 space-y-3">
+            <div className="rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-medium text-white">
+                  {locale === "hi" ? "कंटेंट कतार" : "Content queue"}
+                </p>
+                <span className="text-xs text-amber-300">
+                  {locale === "hi" ? "18 पोस्ट तैयार" : "18 assets ready"}
+                </span>
+              </div>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full w-4/5 rounded-full bg-[linear-gradient(90deg,#f59e0b_0%,#22c55e_100%)]" />
+              </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-[1.3rem] border border-white/10 bg-white/5 p-4">
+                <p className="text-sm text-slate-300">
+                  {locale === "hi" ? "व्हाट्सऐप बूथ समूह" : "WhatsApp booth groups"}
+                </p>
+                <p className="mt-2 text-xl font-semibold text-white">1,240</p>
+              </div>
+              <div className="rounded-[1.3rem] border border-white/10 bg-white/5 p-4">
+                <p className="text-sm text-slate-300">
+                  {locale === "hi" ? "वीडियो/रील्स" : "Video / reels"}
+                </p>
+                <p className="mt-2 text-xl font-semibold text-white">36</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function DonationShowcase({
+  locale,
+  eyebrow,
+  title,
+  description,
+  bullets,
+}: {
+  locale: Locale;
+  eyebrow: string;
+  title: string;
+  description: string;
+  bullets: string[];
+}) {
+  const paymentMethods = [
+    { label: "UPI", icon: QrCode },
+    { label: locale === "hi" ? "कार्ड" : "Cards", icon: CreditCard },
+    { label: locale === "hi" ? "सहयोग" : "Supporters", icon: IndianRupee },
+  ];
+
+  return (
+    <Card className="overflow-hidden border-emerald-200/80 bg-[linear-gradient(135deg,#fffef9_0%,#ffffff_46%,#eefaf3_100%)]" id="campaign">
+      <CardHeader className="pb-4">
+        <Badge className="w-fit border-emerald-200 bg-emerald-50 text-emerald-700">
+          {eyebrow}
+        </Badge>
+        <CardTitle className="max-w-xl text-3xl text-slate-950">{title}</CardTitle>
+        <CardDescription className="max-w-2xl text-slate-600">{description}</CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-5 lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="rounded-[1.8rem] border border-emerald-100 bg-[linear-gradient(180deg,#fffdf7_0%,#fff7e7_100%)] p-5 shadow-sm">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium text-slate-500">
+                {locale === "hi" ? "जनसहयोग संग्रह" : "Contribution collection"}
+              </p>
+              <p className="mt-1 text-2xl font-semibold text-slate-950">
+                {locale === "hi" ? "डिजिटल सहयोग संग्रह" : "Digital donation box"}
+              </p>
+            </div>
+            <div className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-sm font-medium text-amber-700">
+              {locale === "hi" ? "विश्वसनीय" : "Trusted"}
+            </div>
+          </div>
+
+          <div className="mt-5 rounded-[1.6rem] border border-amber-100 bg-white/90 p-5">
+            <div className="relative mx-auto overflow-hidden rounded-[1.7rem] border border-amber-100 bg-[linear-gradient(180deg,#fff4d4_0%,#ffe6a6_100%)]">
+              <div className="relative h-64">
+                <Image
+                  alt={homepageImageAssets.donation.alt}
+                  className="object-cover"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 24vw"
+                  src={homepageImageAssets.donation.src}
+                />
+              </div>
+              <div className="absolute left-4 top-4 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-amber-700 shadow-sm">
+                {locale === "hi" ? "अभियान सहयोग" : "Campaign support"}
+              </div>
+              <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-emerald-700 shadow-sm">
+                <CircleDollarSign className="size-5" />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-4 grid grid-cols-3 gap-3">
+            {paymentMethods.map(({ label, icon: Icon }) => (
+              <div
+                key={label}
+                className="rounded-[1.2rem] border border-emerald-100 bg-white/90 p-4 text-center shadow-sm"
+              >
+                <div className="mx-auto flex size-10 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+                  <Icon className="size-5" />
+                </div>
+                <p className="mt-3 text-sm font-medium text-slate-700">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-[1.5rem] border border-emerald-100 bg-white p-5 shadow-sm">
+              <p className="text-sm font-medium text-slate-500">
+                {locale === "hi" ? "कुल संग्रह" : "Total collection"}
+              </p>
+              <p className="mt-2 text-3xl font-semibold text-slate-950">₹1.84 Cr</p>
+              <p className="mt-2 text-sm text-emerald-700">
+                {locale === "hi" ? "18.4% तेज़ रूपांतरण" : "18.4% faster conversion"}
+              </p>
+            </div>
+            <div className="rounded-[1.5rem] border border-amber-100 bg-[linear-gradient(180deg,#fff9ef_0%,#ffffff_100%)] p-5 shadow-sm">
+              <p className="text-sm font-medium text-slate-500">
+                {locale === "hi" ? "औसत सहयोग" : "Average support"}
+              </p>
+              <p className="mt-2 text-3xl font-semibold text-slate-950">₹1,250</p>
+              <p className="mt-2 text-sm text-amber-700">
+                {locale === "hi" ? "UPI और कार्ड दोनों सक्षम" : "UPI and cards enabled"}
+              </p>
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+            {bullets.map((item) => (
+              <div
+                key={item}
+                className="rounded-[1.35rem] border border-emerald-100 bg-emerald-50/50 p-4 text-sm leading-6 text-slate-600"
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+          <div className="rounded-[1.5rem] border border-slate-200 bg-slate-950 p-5 text-white shadow-[0_24px_60px_rgba(15,23,42,0.16)]">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-base font-semibold text-white">
+                {locale === "hi" ? "सपोर्टर रेस्पॉन्स डेस्क" : "Supporter response desk"}
+              </p>
+              <span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                {locale === "hi" ? "ऑटो-स्वीकृति सक्रिय" : "Auto acknowledgment on"}
+              </span>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <p className="text-sm text-slate-300">{locale === "hi" ? "UPI" : "UPI"}</p>
+                <p className="mt-2 text-xl font-semibold text-white">64%</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <p className="text-sm text-slate-300">{locale === "hi" ? "कार्ड" : "Cards"}</p>
+                <p className="mt-2 text-xl font-semibold text-white">21%</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <p className="text-sm text-slate-300">{locale === "hi" ? "ऑफलाइन" : "Offline"}</p>
+                <p className="mt-2 text-xl font-semibold text-white">15%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
   const content = getSiteContent(locale);
   const serviceIcons = [
@@ -50,7 +338,7 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
   return (
     <div className="flex w-full flex-col gap-10 lg:gap-16">
       <section
-        className="animate-fade-up relative overflow-hidden rounded-[2.25rem] border border-white/70 bg-[linear-gradient(135deg,rgba(255,255,255,0.96)_0%,rgba(255,248,237,0.94)_45%,rgba(242,250,245,0.94)_100%)] p-6 shadow-[0_30px_90px_rgba(15,23,42,0.09)] sm:p-8 lg:grid lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10 lg:p-10"
+        className="animate-fade-up relative overflow-hidden rounded-[2.25rem] border border-white/70 bg-[linear-gradient(135deg,rgba(255,255,255,0.96)_0%,rgba(255,248,237,0.94)_45%,rgba(242,250,245,0.94)_100%)] p-6 shadow-[0_30px_90px_rgba(15,23,42,0.09)] sm:p-7 lg:grid lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-8 lg:p-8"
         id="overview"
       >
         <div className="absolute inset-x-0 top-0 h-28 bg-[linear-gradient(180deg,rgba(255,255,255,0.65),transparent)]" />
@@ -60,7 +348,7 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
           <Badge variant="muted" className="w-fit rounded-full">
             {content.home.eyebrow}
           </Badge>
-          <div className="space-y-4">
+          <div className="space-y-3">
             <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
               {content.home.title}
             </h1>
@@ -96,6 +384,28 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
               </div>
             ))}
           </div>
+
+          <div className="flex flex-wrap items-center gap-3 rounded-[1.5rem] border border-white/80 bg-white/75 p-4 shadow-[0_14px_40px_rgba(15,23,42,0.04)]">
+            <div className="flex items-center gap-2 rounded-full bg-[#E7F0FF] px-3 py-2 text-sm font-medium text-[#1877F2]">
+              <Facebook className="size-4" />
+              Facebook
+            </div>
+            <div className="flex items-center gap-2 rounded-full bg-[#FFF0F6] px-3 py-2 text-sm font-medium text-[#E1306C]">
+              <Instagram className="size-4" />
+              Instagram
+            </div>
+            <div className="flex items-center gap-2 rounded-full bg-[#FFF1F0] px-3 py-2 text-sm font-medium text-[#FF0000]">
+              <Youtube className="size-4" />
+              YouTube
+            </div>
+            <div className="flex items-center gap-2 rounded-full bg-[#ECFDF3] px-3 py-2 text-sm font-medium text-[#25D366]">
+              <MessageCircle className="size-4" />
+              WhatsApp
+            </div>
+            <div className="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600">
+              {locale === "hi" ? "रीयल-टाइम सोशल कमांड" : "Real-time social command"}
+            </div>
+          </div>
         </div>
 
         <div className="relative">
@@ -104,6 +414,50 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
             badge={content.home.dashboard.commandCenterBadge}
             slides={content.home.heroSlides}
           />
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            <div className="group overflow-hidden rounded-[1.6rem] border border-white/80 bg-white/90 shadow-[0_16px_40px_rgba(15,23,42,0.08)]">
+              <div className="relative h-36">
+                <Image
+                  alt={homepageImageAssets.rally.alt}
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                  src={homepageImageAssets.rally.src}
+                />
+              </div>
+              <div className="space-y-2 p-4">
+                <p className="text-sm font-semibold text-slate-900">
+                  {locale === "hi" ? "रैली और जन-ऊर्जा" : "Rallies and public energy"}
+                </p>
+                <p className="text-sm leading-6 text-slate-600">
+                  {locale === "hi"
+                    ? "जनसभा, भीड़ की उपस्थिति और अभियान की दृश्य ताकत को वेबसाइट अनुभव में दिखाइए।"
+                    : "Show public gatherings, crowd energy, and campaign momentum directly in the website experience."}
+                </p>
+              </div>
+            </div>
+            <div className="group overflow-hidden rounded-[1.6rem] border border-white/80 bg-white/90 shadow-[0_16px_40px_rgba(15,23,42,0.08)]">
+              <div className="relative h-36 bg-[linear-gradient(135deg,#f3fbff_0%,#ffffff_100%)]">
+                <Image
+                  alt={homepageImageAssets.vote.alt}
+                  className="object-cover object-center transition duration-500 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                  src={homepageImageAssets.vote.src}
+                />
+              </div>
+              <div className="space-y-2 p-4">
+                <p className="text-sm font-semibold text-slate-900">
+                  {locale === "hi" ? "चुनावी भरोसा" : "Election credibility"}
+                </p>
+                <p className="text-sm leading-6 text-slate-600">
+                  {locale === "hi"
+                    ? "मतदाता सहभागिता, चुनावी प्रक्रिया और जनता-केंद्रित संदेश को भरोसेमंद तरीके से सामने रखिए।"
+                    : "Frame voter participation, election process, and people-first messaging in a more credible way."}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -222,7 +576,17 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
           </div>
         </div>
 
-        <div className="grid gap-5 xl:grid-cols-[1.08fr_0.92fr]">
+        <SocialMediaShowcase
+          bullets={content.home.social.bullets}
+          description={content.home.social.description}
+          eyebrow={content.home.social.eyebrow}
+          highlights={content.home.social.highlights}
+          locale={locale}
+          platforms={content.home.social.platforms}
+          title={content.home.social.title}
+        />
+
+        <div className="grid gap-5 xl:grid-cols-[1.02fr_0.98fr]">
           <Card className="overflow-hidden border-sky-200/80 bg-[linear-gradient(180deg,#ffffff_0%,#eef8ff_100%)]" id="news">
             <CardHeader className="pb-4">
               <Badge className="w-fit border-sky-200 bg-sky-50 text-sky-700">
@@ -234,6 +598,24 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+              <div className="relative overflow-hidden rounded-[1.6rem] border border-sky-100 bg-slate-100">
+                <div className="relative h-56">
+                  <Image
+                    alt={homepageImageAssets.rally.alt}
+                    className="object-cover"
+                    fill
+                    sizes="(max-width: 1280px) 100vw, 50vw"
+                    src={homepageImageAssets.rally.src}
+                  />
+                </div>
+                <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent_0%,rgba(15,23,42,0.82)_100%)] px-5 py-4">
+                  <p className="text-sm font-medium text-sky-100">
+                    {locale === "hi"
+                      ? "मौके पर दिख रही जन-उपस्थिति और नैरेटिव सिग्नल"
+                      : "Visible crowd presence and narrative signals from the ground"}
+                  </p>
+                </div>
+              </div>
               <div className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
                 <div className="rounded-[1.5rem] border border-sky-100 bg-white p-5 shadow-sm">
                   <div className="flex items-center gap-3">
@@ -269,42 +651,13 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
             </CardContent>
           </Card>
 
-          <Card className="overflow-hidden border-emerald-200/80 bg-[linear-gradient(180deg,#ffffff_0%,#eefaf3_100%)]" id="campaign">
-            <CardHeader className="pb-4">
-              <Badge className="w-fit border-emerald-200 bg-emerald-50 text-emerald-700">
-                {content.home.donation.eyebrow}
-              </Badge>
-              <CardTitle className="max-w-xl text-3xl text-slate-950">{content.home.donation.title}</CardTitle>
-              <CardDescription className="max-w-2xl text-slate-600">
-                {content.home.donation.description}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="rounded-[1.5rem] border border-emerald-100 bg-white p-5 shadow-sm">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="rounded-2xl bg-emerald-100 p-3 text-emerald-700">
-                      <CircleDollarSign className="size-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-slate-500">{content.home.labels.donationFlow}</p>
-                      <p className="text-2xl font-semibold text-slate-950">₹1.84 Cr</p>
-                    </div>
-                  </div>
-                  <div className="hidden rounded-full border border-emerald-100 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700 sm:block">
-                    18.4% conversion
-                  </div>
-                </div>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-1 2xl:grid-cols-3">
-                {content.home.donation.bullets.map((item) => (
-                  <div key={item} className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4 text-sm leading-6 text-slate-600">
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+          <DonationShowcase
+            bullets={content.home.donation.bullets}
+            description={content.home.donation.description}
+            eyebrow={content.home.donation.eyebrow}
+            locale={locale}
+            title={content.home.donation.title}
+          />
         </div>
       </section>
 
@@ -477,7 +830,7 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
 
       <section
         className="animate-fade-up animate-fade-up-delay-3 relative overflow-hidden rounded-[2.1rem] border border-amber-200 bg-[linear-gradient(135deg,#fffaf0_0%,#fff3df_52%,#f2faf4_100%)] px-6 py-10 text-slate-950 shadow-[0_24px_80px_rgba(217,119,6,0.08)] sm:px-8 lg:px-10"
-        id="case-studies"
+        id="contact"
       >
         <div className="absolute -right-10 top-0 h-36 w-36 rounded-full bg-amber-200/45 blur-3xl" />
         <div className="absolute -bottom-10 left-10 h-36 w-36 rounded-full bg-emerald-200/30 blur-3xl" />

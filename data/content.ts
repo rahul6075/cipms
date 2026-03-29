@@ -35,6 +35,15 @@ type FeatureHighlight = {
   bullets: string[];
 };
 
+type SocialFeature = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  platforms: string[];
+  bullets: string[];
+  highlights: string[];
+};
+
 type GoLiveFeature = {
   eyebrow: string;
   title: string;
@@ -67,6 +76,8 @@ type HeroSlide = {
   description: string;
   accent: string;
   stats: string[];
+  imageSrc: string;
+  imageAlt: string;
 };
 
 type SiteContent = {
@@ -93,6 +104,7 @@ type SiteContent = {
     servicesTitle: string;
     servicesDescription: string;
     services: ServiceItem[];
+    social: SocialFeature;
     goLive: GoLiveFeature;
     donation: FeatureHighlight;
     mediaMonitoring: FeatureHighlight;
@@ -216,6 +228,8 @@ export const siteContent: Record<Locale, SiteContent> = {
             "राष्ट्रीय संदेश, क्षेत्रीय रणनीति और अभियान संचालन को एक ऐसे विजुअल सिस्टम में देखिए जो भारतीय राजनीति के संदर्भ को सामने रखता है।",
           accent: "bg-amber-50 text-amber-700",
           stats: ["राष्ट्रीय नैरेटिव", "क्षेत्रीय फोकस", "हिंदी-प्रथम"],
+          imageSrc: "/images/home/rally-crowd.jpg",
+          imageAlt: "भारतीय चुनावी रैली में उपस्थित लोग",
         },
         {
           title: "मतदाता कनेक्शन और चुनावी भागीदारी",
@@ -223,22 +237,26 @@ export const siteContent: Record<Locale, SiteContent> = {
             "सर्वे, जन-संपर्क, स्थानीय प्रतिक्रिया और डिजिटल भागीदारी को एक चुनाव-प्रथम वर्कफ़्लो में व्यवस्थित कीजिए।",
           accent: "bg-emerald-50 text-emerald-700",
           stats: ["वोटर इनपुट", "फॉर्म + सर्वे", "लोकल फीडबैक"],
+          imageSrc: "/images/home/polling.jpg",
+          imageAlt: "मतदान के लिए कतार में खड़े भारतीय मतदाता",
         },
         {
           title: "रैली, संदेश और मीडिया उपस्थिति",
           description:
-            "रैली नैरेटिव, प्रवक्ता तैयारी और मीडिया amplification को campaign storytelling के साथ align कीजिए।",
+            "रैली नैरेटिव, प्रवक्ता तैयारी और मीडिया विस्तार को अभियान कथा के साथ समन्वित कीजिए।",
           accent: "bg-sky-50 text-sky-700",
           stats: ["रैली प्लान", "मीडिया ब्रीफ", "मैसेज डिसिप्लिन"],
+          imageSrc: "/images/home/rally-crowd.jpg",
+          imageAlt: "अभियान रैली में उपस्थित समर्थक",
         },
       ],
       clientPortal: {
         eyebrow: "कस्टम वेबसाइट और पोर्टल",
-        title: "हमारे क्लाइंट राजनेता या पार्टी के लिए अलग से अनुकूलित वेबसाइट और समर्पित पोर्टल उपलब्ध कराया जाएगा।",
+        title: "हमारे क्लाइंट जनप्रतिनिधि या राजनीतिक दल के लिए अलग से अनुकूलित वेबसाइट और समर्पित पोर्टल उपलब्ध कराया जाएगा।",
         description:
           "CIPMS सिर्फ एक सामान्य प्लेटफ़ॉर्म नहीं है। हम अपने प्रत्येक क्लाइंट के लिए उनकी पहचान, संदेश, संगठनात्मक संरचना और क्षेत्रीय ज़रूरतों के अनुसार अलग अनुकूलित वेबसाइट और सुरक्षित कार्य-पोर्टल तैयार करते हैं।",
         bullets: [
-          "नेता या पार्टी की पहचान के अनुसार अनुकूलित सार्वजनिक वेबसाइट",
+          "जनप्रतिनिधि या राजनीतिक दल की पहचान के अनुसार अनुकूलित सार्वजनिक वेबसाइट",
           "टीम, मीडिया, कंटेंट और संचालन के लिए समर्पित आंतरिक पोर्टल",
           "निर्वाचन क्षेत्र, अभियान चरण और संगठनात्मक कार्यप्रवाह के अनुसार तैयार सेटअप",
         ],
@@ -280,13 +298,26 @@ export const siteContent: Record<Locale, SiteContent> = {
           description: "शीर्ष नेतृत्व के लिए संक्षिप्त लेकिन निर्णायक विज़न-पैनल।",
         },
       ],
+      social: {
+        eyebrow: "सोशल मीडिया और संचार",
+        title: "सोशल मीडिया उपस्थिति को संगठित, तेज़ और निर्वाचन क्षेत्र के अनुरूप बनाइए।",
+        description:
+          "फेसबुक, इंस्टाग्राम, यूट्यूब, व्हाट्सऐप और अभियान संदेशों को एक समन्वित कंटेंट फ्लो में चलाइए, ताकि हमारे क्लाइंट की डिजिटल उपस्थिति हर स्तर पर प्रभावशाली दिखे।",
+        platforms: ["Facebook", "Instagram", "YouTube", "WhatsApp", "Telegram"],
+        bullets: [
+          "एक ही डेस्क से पोस्ट प्लानिंग, शॉर्ट वीडियो, पोस्टर और प्रतिक्रिया संदेश तैयार कीजिए।",
+          "बूथ समूहों, कार्यकर्ताओं और समर्थकों तक अलग-अलग कम्युनिकेशन स्ट्रीम पहुँचाइए।",
+          "दैनिक नैरेटिव, स्थानीय मुद्दों और अभियान लाइन को चैनल-दर-चैनल अनुशासन में रखिए।",
+        ],
+        highlights: ["मल्टी-प्लेटफ़ॉर्म शेड्यूल", "बूथ ग्रुप कम्युनिकेशन", "रील्स + शॉर्ट वीडियो"],
+      },
       goLive: {
         eyebrow: "गो लाइव फीचर",
-        title: "नेता सीधे अपनी विधानसभा और समर्थकों से लाइव संदेश साझा कर सकें।",
+        title: "जनप्रतिनिधि सीधे अपनी विधानसभा और समर्थकों से लाइव संदेश साझा कर सकें।",
         description:
-          "CIPMS का गो लाइव मॉड्यूल नेतृत्व को किसी भी समय वीडियो या ऑडियो संदेश प्रसारित करने, प्रमुख घोषणाएँ साझा करने और क्षेत्र की जनता तक तुरंत पहुँचने की सुविधा देता है।",
+          "CIPMS का गो लाइव मॉड्यूल जनप्रतिनिधियों को किसी भी समय वीडियो या ऑडियो संदेश प्रसारित करने, प्रमुख घोषणाएँ साझा करने और क्षेत्र की जनता तक तुरंत पहुँचने की सुविधा देता है।",
         bullets: [
-          "नेता के लिए तुरंत लाइव जाने का कंट्रोल",
+          "जनप्रतिनिधि के लिए तुरंत लाइव जाने का नियंत्रण",
           "निर्वाचन क्षेत्र, समर्थक समूह या बूथ नेटवर्क तक सीधा प्रसारण",
           "महत्वपूर्ण संदेश, अपील और आपातकालीन प्रतिक्रिया के लिए एक ही कम्युनिकेशन लेयर",
         ],
@@ -326,7 +357,7 @@ export const siteContent: Record<Locale, SiteContent> = {
         eyebrow: "डैशबोर्ड प्रीव्यू",
         title: "एक आधुनिक कमांड सेंटर जहाँ अभियान की पूरी तस्वीर एक स्क्रीन पर दिखे।",
         description:
-          "लीडरशिप, मीडिया, फील्ड और फंडरेज़िंग टीमें एक साझा डैशबोर्ड में अपडेट देखें, जोखिम पहचानें और अगला कदम तय करें।",
+          "वरिष्ठ समन्वय टीम, मीडिया, फील्ड और फंडरेज़िंग इकाइयाँ एक साझा डैशबोर्ड में अपडेट देखें, जोखिम पहचानें और अगला कदम तय करें।",
         commandCenterBadge: "CIPMS कमांड सेंटर",
         commandCenterTitle: "कैंपेन ओवरव्यू",
         commandCenterDescription:
@@ -353,7 +384,7 @@ export const siteContent: Record<Locale, SiteContent> = {
           { title: "प्रेस ब्रीफिंग विंडो", meta: "आज शाम 6:00", status: "Ready" },
         ],
         pipeline: [
-          { title: "भाषण ड्राफ्ट अप्रूवल", meta: "लीडरशिप डेस्क", status: "Pending" },
+          { title: "भाषण ड्राफ्ट अप्रूवल", meta: "वरिष्ठ समन्वय डेस्क", status: "Pending" },
           { title: "डोनेशन outreach अभियान", meta: "फंडरेज़िंग टीम", status: "Active" },
           { title: "बूथ-स्तर रिपोर्ट समेकन", meta: "ग्राउंड ऑप्स", status: "In Progress" },
         ],
@@ -362,7 +393,7 @@ export const siteContent: Record<Locale, SiteContent> = {
         eyebrow: "लॉन्च के लिए तैयार",
         title: "अपनी राजनीतिक टीम के लिए CIPMS का डेमो बुक करें और एकीकृत अभियान संचालन शुरू करें।",
         description:
-          "यदि आपको हिंदी-प्रथम, डेटा-सक्षम और पूरी तरह coordinated राजनीतिक प्रबंधन प्लेटफ़ॉर्म चाहिए, तो अगला कदम एक लाइव डेमो है।",
+          "यदि आपको हिंदी-प्रथम, डेटा-सक्षम और पूरी तरह समन्वित राजनीतिक प्रबंधन प्लेटफ़ॉर्म चाहिए, तो अगला कदम एक लाइव डेमो है।",
         action: "डेमो बुक करें",
       },
       labels: {
@@ -373,7 +404,7 @@ export const siteContent: Record<Locale, SiteContent> = {
         newsDonationsBadge: "न्यूज़ + डोनेशंस",
         newsDonationsTitle: "कैंपेन प्रतिक्रिया और फंडरेज़िंग को एक साथ प्रमुख रूप से दिखाइए",
         newsDonationsDescription:
-          "मीडिया मूवमेंट को ट्रैक करते हुए डोनेशन सिस्टम को campaign teams के लिए visible और actionable रखिए।",
+          "मीडिया गतिविधियों को ट्रैक करते हुए डोनेशन सिस्टम को अभियान टीमों के लिए स्पष्ट और उपयोगी बनाए रखिए।",
       },
     },
     footer: {
@@ -499,6 +530,8 @@ export const siteContent: Record<Locale, SiteContent> = {
             "See national messaging, regional strategy, and campaign operations inside one visual system shaped for the realities of Indian politics.",
           accent: "bg-amber-50 text-amber-700",
           stats: ["National narrative", "Regional focus", "Hindi first"],
+          imageSrc: "/images/home/rally-crowd.jpg",
+          imageAlt: "Indian voters attending an election rally",
         },
         {
           title: "Voter connection and election participation",
@@ -506,6 +539,8 @@ export const siteContent: Record<Locale, SiteContent> = {
             "Organize surveys, outreach, local response, and digital participation through one election-first workflow.",
           accent: "bg-emerald-50 text-emerald-700",
           stats: ["Voter input", "Forms + surveys", "Local feedback"],
+          imageSrc: "/images/home/polling.jpg",
+          imageAlt: "Queues of Indian voters at polling time",
         },
         {
           title: "Rallies, messaging, and media presence",
@@ -513,6 +548,8 @@ export const siteContent: Record<Locale, SiteContent> = {
             "Align rally narratives, spokesperson readiness, and media amplification with disciplined campaign storytelling.",
           accent: "bg-sky-50 text-sky-700",
           stats: ["Rally planning", "Media briefings", "Message discipline"],
+          imageSrc: "/images/home/rally-crowd.jpg",
+          imageAlt: "Campaign rally audience in India",
         },
       ],
       clientPortal: {
@@ -539,6 +576,19 @@ export const siteContent: Record<Locale, SiteContent> = {
         { title: "Constituency Insights", description: "Bring local issues, opinion, and constituency signals into decisions." },
         { title: "Leadership Dashboard", description: "Give leadership a concise but decisive campaign control panel." },
       ],
+      social: {
+        eyebrow: "Social Media and Communication",
+        title: "Make your social media presence structured, fast, and campaign-ready for every constituency.",
+        description:
+          "Run Facebook, Instagram, YouTube, WhatsApp, and campaign messaging through one coordinated content flow so our client’s digital influence feels active, consistent, and locally relevant.",
+        platforms: ["Facebook", "Instagram", "YouTube", "WhatsApp", "Telegram"],
+        bullets: [
+          "Plan posts, short videos, posters, and response messaging from one communication desk.",
+          "Deliver separate communication streams for booth groups, workers, and supporter communities.",
+          "Keep the daily narrative, local issues, and campaign line disciplined across every channel.",
+        ],
+        highlights: ["Multi-platform scheduling", "Booth group communication", "Reels + short video"],
+      },
       goLive: {
         eyebrow: "Go Live Feature",
         title: "Let leaders go live instantly to address constituents and supporters directly.",

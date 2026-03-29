@@ -102,7 +102,7 @@ const coreServicesContent: Record<Locale, CoreServicesPageContent> = {
         points: [
           "वीडियो कॉन्फ्रेंसिंग वर्कफ़्लो",
           "साझा coordination spaces",
-          "लीडरशिप और टीम sync support",
+          "वरिष्ठ समन्वय और टीम तालमेल सहयोग",
         ],
       },
       {
@@ -119,23 +119,23 @@ const coreServicesContent: Record<Locale, CoreServicesPageContent> = {
       {
         title: "ग्राउंड ऑपरेशंस",
         description:
-          "Volunteer management, mobilisation और local execution tracking के लिए यह मॉड्यूल अभियान को जमीन पर गति देता है।",
+          "स्वयंसेवक प्रबंधन, मोबलाइज़ेशन और स्थानीय क्रियान्वयन ट्रैकिंग के लिए यह मॉड्यूल अभियान को ज़मीन पर गति देता है।",
         icon: Users2,
         points: [
-          "volunteer assignment और follow-up",
-          "mobilisation planning",
-          "स्थानीय activity और execution tracking",
+          "स्वयंसेवक दायित्व निर्धारण और फॉलो-अप",
+          "मोबलाइज़ेशन योजना",
+          "स्थानीय गतिविधि और क्रियान्वयन ट्रैकिंग",
         ],
       },
       {
         title: "डोनेशन मैनेजमेंट सिस्टम",
         description:
-          "UPI, card payments और contribution tracking के साथ fundraising workflows को अभियान के बाकी सिस्टम से जोड़िए।",
+          "UPI, कार्ड भुगतान और योगदान ट्रैकिंग के साथ फंडरेज़िंग कार्यप्रवाह को अभियान के बाकी सिस्टम से जोड़िए।",
         icon: CreditCard,
         points: [
-          "UPI और card-based donation flows",
-          "contribution tracking और reporting",
-          "supporter follow-up और donor management",
+          "UPI और कार्ड आधारित डोनेशन फ्लो",
+          "योगदान ट्रैकिंग और रिपोर्टिंग",
+          "समर्थक फॉलो-अप और डोनर प्रबंधन",
         ],
       },
     ],
