@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteLock } from "@/components/auth/site-lock";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="hi">
       <body className="text-slate-800 antialiased">
-        {children}
+        <SiteLock>{children}</SiteLock>
       </body>
     </html>
   );
